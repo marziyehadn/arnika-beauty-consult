@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project Architecture Rules
+
+- Keep editable clinic content (services, doctors, testimonials, FAQs, clinic info) isolated in `src/data/` so copy and sample datasets stay decoupled from presentation components.
+- Keep simulated booking and chatbot endpoints in `src/routes/api/booking.ts` and `src/routes/api/chat.ts` backed by pure logic modules in `src/lib/jalali.ts` and `src/lib/chat-rules.ts` so a real database or AI model can replace them without changing UI contracts.
