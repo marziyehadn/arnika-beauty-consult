@@ -131,7 +131,7 @@ export const bookingStep4Schema = z.object({
     .trim()
     .transform(normalizeDigits)
     .refine((val) => IRAN_MOBILE_REGEX.test(val), {
-      message: "شماره موبایل معتبر نیست (مثال: ۰۹۱۲۳۴۵۶۷۸۹).",
+      message: "شماره موبایل معتبر نیست؛ باید ۱۱ رقم باشد و با ۰۹ شروع شود.",
     }),
   notes: z.string().trim().max(400, "توضیحات نباید بیشتر از ۴۰۰ کاراکتر باشد.").optional(),
   acceptTerms: z.boolean().refine((v) => v === true, {
@@ -189,7 +189,7 @@ export function buildBookingIcs(booking: SavedBooking): string {
     `DTEND:${dtEnd}`,
     `SUMMARY:نوبت مشاوره کلینیک زیبایی آرنیکا - ${booking.serviceName}`,
     `DESCRIPTION:کد پیگیری: ${booking.trackingCode} | پزشک: ${booking.doctorName} | مراجع: ${booking.fullName}`,
-    "LOCATION:تهران، الهیه، خیابان فرشته، کلینیک زیبایی آرنیکا (نمونه)",
+    "LOCATION:آدرس",
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");

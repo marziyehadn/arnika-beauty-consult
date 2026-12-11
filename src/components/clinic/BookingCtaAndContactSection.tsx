@@ -16,7 +16,7 @@ const callbackSchema = z.object({
     .string()
     .trim()
     .transform(normalizeDigits)
-    .refine((v) => IRAN_MOBILE_REGEX.test(v), "شماره موبایل معتبر وارد کنید (مثال: ۰۹۱۲۳۴۵۶۷۸۹)."),
+    .refine((v) => IRAN_MOBILE_REGEX.test(v), "شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود."),
 });
 
 type CallbackFormValues = z.input<typeof callbackSchema>;
@@ -143,7 +143,7 @@ export function BookingCtaAndContactSection({
                         id="callback-phone"
                         type="tel"
                         dir="ltr"
-                        placeholder="09123456789"
+                        placeholder="00000000000"
                         className="rounded-xl bg-background/80 text-end"
                         {...register("phone")}
                       />
@@ -232,8 +232,7 @@ export function BookingCtaAndContactSection({
                   موقعیت کلینیک زیبایی آرنیکا (نقشه جای‌گذار)
                 </h3>
                 <p className="mt-2 text-xs leading-7 text-muted-foreground">
-                  تهران، الهیه، خیابان فرشته — جای‌گذار نقشه برای اتصال به نقشه نشان، بلد یا گوگل‌مپ در
-                  نسخه نهایی.
+                  {CLINIC_INFO.address}
                 </p>
               </div>
             </div>

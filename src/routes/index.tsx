@@ -30,12 +30,10 @@ const CLINIC_JSON_LD = {
   name: CLINIC_INFO.name,
   description:
     "کلینیک زیبایی آرنیکا؛ خدمات تخصصی پوست، مو، لیزر و جوان‌سازی با نوبت‌دهی مشاوره آنلاین رایگان (پروژه نمونه).",
-  telephone: "+98-21-22654321",
+  telephone: CLINIC_INFO.phoneHref.replace("tel:", ""),
   address: {
     "@type": "PostalAddress",
-    streetAddress: "الهیه، خیابان فرشته، نبش کوچه مریم، پلاک ۲۴",
-    addressLocality: "تهران",
-    addressCountry: "IR",
+    streetAddress: CLINIC_INFO.address,
   },
   openingHours: "Sa-Th 10:00-20:00",
   medicalSpecialty: "Dermatology",

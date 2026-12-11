@@ -232,7 +232,7 @@ export function BookingWizardModal({
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="booking-phone">شماره موبایل *</Label>
-                  <Input id="booking-phone" type="tel" dir="ltr" placeholder="09123456789" className="rounded-xl text-end" {...register("phone")} />
+                  <Input id="booking-phone" type="tel" dir="ltr" placeholder="00000000000" className="rounded-xl text-end" {...register("phone")} />
                   {errors.phone && <p role="alert" className="text-xs text-destructive">{errors.phone.message}</p>}
                 </div>
                 <div className="space-y-1.5">
