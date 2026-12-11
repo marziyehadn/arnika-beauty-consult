@@ -52,7 +52,7 @@ export function getClinicChatReply(rawMessage: string): ChatReplyPayload {
     };
   }
 
-  if (/آدرس|کجا|لوکیشن|نقشه|مسیر|فرشته|الهیه/.test(msg)) {
+  if (/آدرس|کجا|لوکیشن|نقشه|مسیر/.test(msg)) {
     return {
       reply: `نشانی کلینیک: ${CLINIC_INFO.address}. همچنین می‌توانید از بخش تماس در پایین صفحه جزئیات دسترسی را ببینید.`,
       quickReplies: ["ساعت کاری", "رزرو نوبت", "صحبت با مشاور"],
