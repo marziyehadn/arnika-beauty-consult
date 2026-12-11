@@ -227,7 +227,7 @@ export function BookingWizardModal({
               <div className="space-y-4 text-start">
                 <div className="space-y-1.5">
                   <Label htmlFor="booking-name">نام و نام خانوادگی *</Label>
-                  <Input id="booking-name" placeholder="مثلاً: نیلوفر کریمی" className="rounded-xl" {...register("fullName")} />
+                  <Input id="booking-name" placeholder="مثلاً: نام و نام خانوادگی" className="rounded-xl" {...register("fullName")} />
                   {errors.fullName && <p role="alert" className="text-xs text-destructive">{errors.fullName.message}</p>}
                 </div>
                 <div className="space-y-1.5">

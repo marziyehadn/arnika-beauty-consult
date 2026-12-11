@@ -25,26 +25,26 @@ describe("Jalali calendar & booking validation rules", () => {
   it("accepts valid Iranian mobile numbers in both Latin and Persian digits", () => {
     const parsed = bookingStep4Schema.safeParse({
       fullName: "سارا محمدی",
-      phone: "۰۹۱۲۳۴۵۶۷۸۹",
+      phone: "۰۹۰۰۰۰۰۰۰۰۰",
       acceptTerms: true,
     });
     expect(parsed.success).toBe(true);
     if (parsed.success) {
-      expect(parsed.data.phone).toBe("09123456789");
+      expect(parsed.data.phone).toBe("09000000000");
     }
   });
 
   it("rejects invalid Iranian mobile numbers and unchecked clinic rules", () => {
     const badPhone = bookingStep4Schema.safeParse({
       fullName: "سارا محمدی",
-      phone: "08123456789",
+      phone: "08000000000",
       acceptTerms: true,
     });
     expect(badPhone.success).toBe(false);
 
     const noTerms = bookingStep4Schema.safeParse({
       fullName: "سارا محمدی",
-      phone: "09123456789",
+      phone: "09000000000",
       acceptTerms: false,
     });
     expect(noTerms.success).toBe(false);
